@@ -1,28 +1,30 @@
 const quotes = [
   {
-    text: "We're spending six figures on AI tooling and I still can't tell you which prompts actually shipped code.",
-    highlight: "six figures",
-    name: "Sarah Chen",
-    role: "VP Engineering · Series C fintech",
-    initials: "SC",
-    featured: false,
+    text: "Whoever is able to maximize this particular objective — balancing accuracy, latency, cost, privacy and intelligence — they're going to win. That's what's going to win long term.",
+    highlight: "token value per watt per user",
+    prefix: "On what separates AI winners: ",
+    attribution: "Aravind Srinivas, CEO of Perplexity",
+    source: "CNBC",
+    date: "Jun 3, 2026",
+    link: "https://www.cnbc.com/2026/06/03/perplexity-ceo-ai-valuations-computer-agentic.html",
   },
   {
-    text: "Token costs are the fastest-growing line item in our infra budget — with zero attribution to revenue.",
-    highlight: "zero attribution",
-    name: "Aravind Srinivas",
-    role: "CEO · Perplexity",
-    initials: "AS",
-    featured: true,
-    badge: "CNBC · Jun 2026",
+    text: "I am spending a ton of money on AI. And I know some great stuff is happening, but I know there's a ton of waste. How long do I have to wait for it to really show up in revenue?",
+    highlight: "a ton of waste",
+    prefix: "",
+    attribution: "Aravind Srinivas, CEO of Perplexity",
+    source: "CNBC",
+    date: "Jun 3, 2026",
+    link: "https://www.cnbc.com/2026/06/03/perplexity-ceo-ai-valuations-computer-agentic.html",
   },
   {
-    text: "Every team has Copilot seats. Maybe 30% of token usage maps to a ticket closed or a PR merged.",
-    highlight: "30%",
-    name: "Marcus Webb",
-    role: "Head of Platform · Enterprise SaaS",
-    initials: "MW",
-    featured: false,
+    text: "Median companies now spend nearly 15% of their total software budget on AI tools — much of it remains totally unmanaged.",
+    highlight: "15%",
+    prefix: "",
+    attribution: "Ramp",
+    source: "Ramp Research",
+    date: "2026",
+    link: null,
   },
 ];
 
@@ -46,31 +48,33 @@ export function QuoteSection() {
         </p>
 
         <div className="grid gap-6 md:grid-cols-3">
-          {quotes.map((quote) => (
+          {quotes.map((quote, i) => (
             <article
-              key={quote.name}
-              className={`relative rounded-lg bg-white p-6 card-border ${
-                quote.featured ? "border-[1.5px] border-green" : ""
-              }`}
+              key={i}
+              className="relative rounded-lg bg-white p-6 card-border"
             >
-              {quote.featured && quote.badge && (
-                <span className="mb-4 inline-block text-label uppercase text-green">
-                  {quote.badge}
-                </span>
-              )}
+              <span className="mb-4 inline-block rounded-full bg-gray-100 px-2.5 py-1 text-[11px] font-medium uppercase tracking-[1.5px] text-gray-700">
+                {quote.source} · {quote.date}
+              </span>
               <blockquote className="font-display text-[15px] italic leading-[1.65] text-black">
-                &ldquo;{renderQuote(quote.text, quote.highlight)}&rdquo;
+                &ldquo;{quote.prefix}
+                {renderQuote(quote.text, quote.highlight)}&rdquo;
               </blockquote>
-              <footer className="mt-6 flex items-center gap-3">
-                <div className="flex h-8 w-8 items-center justify-center rounded-full bg-gray-100 font-mono text-[10px] text-gray-700">
-                  {quote.initials}
-                </div>
-                <div>
+              <footer className="mt-6">
+                {quote.link ? (
+                  
+                    href={quote.link}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-secondary font-medium text-black hover:text-green transition-colors"
+                  >
+                    — {quote.attribution}
+                  </a>
+                ) : (
                   <p className="text-secondary font-medium text-black">
-                    {quote.name}
+                    — {quote.attribution}
                   </p>
-                  <p className="text-[12px] text-gray-500">{quote.role}</p>
-                </div>
+                )}
               </footer>
             </article>
           ))}
