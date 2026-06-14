@@ -1,0 +1,54 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --black: #0a0a0a;
+    --white: #ffffff;
+    --gray-50: #f7f7f6;
+    --gray-100: #efefed;
+    --gray-300: #c9c9c4;
+    --gray-500: #888883;
+    --gray-700: #4a4a46;
+    --green: #1d9e75;
+    --green-dark: #0f6e56;
+    --green-bg: #e8f5f0;
+    --red: #e24b4a;
+    --amber: #ba7517;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    @apply bg-white font-body text-black;
+    font-weight: 400;
+  }
+
+  ::selection {
+    background: var(--green-bg);
+    color: var(--black);
+  }
+
+  mark {
+    @apply bg-transparent text-green;
+  }
+}
+
+@layer components {
+  .container-main {
+    @apply mx-auto w-full max-w-container px-6;
+  }
+
+  .section-pad {
+    @apply py-section;
+  }
+
+  .card-border {
+    border: 1px solid rgba(0, 0, 0, 0.07);
+  }
+}
